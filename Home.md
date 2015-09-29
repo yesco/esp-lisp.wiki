@@ -10,7 +10,6 @@
 - if
 - < = eq
 - * - + 
-
 - set setq setqq
 - read princ terpri
 - eval evallist
@@ -18,11 +17,11 @@
 
 ### commands
 
-- hello
-- help
-- trace on/trace off
-- gc on/gc off
-- bye
+- hello = hello about
+- help = give some help: list some symbols, and commands
+- trace on / trace off = turns eval tracing on or off
+- gc on / gc off = turn gc tracing on or off
+- bye / ^D = leave esp-lisp
 
 ### define function
 
