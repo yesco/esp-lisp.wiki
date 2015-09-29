@@ -43,4 +43,18 @@ lisp> (next-int)
 lisp> (next-int)
 7
 
+### note/example on eval
+
+I think this is the "correct" behaviour.
+
+lisp> (setqq a b)
+b
+lisp> (setq b 3)
+3
+lisp> (setq x (list + 4 a))
+(#+ 4 b)
+lisp> (eval x)
+7
+
+
 
