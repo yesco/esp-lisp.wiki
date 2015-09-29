@@ -2,9 +2,9 @@
 
 ### functions
 
-- t nil
-- cons car cdr setcar setcdr
-- assoc
+- t nil null? atom? symbol?
+- cons car cdr setcar setcdr cons?
+- list assoc
 - quote
 - lambda
 - if
