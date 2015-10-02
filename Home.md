@@ -5,15 +5,15 @@
 - t nil null? atom? symbol?
 - cons car cdr setcar setcdr cons?
 - list assoc
-- quote
-- lambda
+- quote lambda progn func?
+- string?
 - if
-- < = eq
-- * - + 
+- < = eq equal
+- * - + number? integer?
 - set setq setqq
 - read princ terpri
 - eval evallist
-- gc
+- gc test
 
 ### commands
 
