@@ -9,6 +9,7 @@
 - string?
 - if
 - < = eq equal
+- cond and or not
 - * - + number? integer?
 - set setq setqq
 - read princ terpri
