@@ -4,7 +4,7 @@
 
 - t nil null? atom? symbol?
 - cons car cdr setcar setcdr cons?
-- list assoc
+- list assoc length member map mapcar
 - quote lambda progn func?
 - string?
 - if
@@ -13,7 +13,7 @@
 - * - + number? integer?
 - set setq setqq
 - read princ terpri
-- eval evallist
+- eval evallist apply
 - gc test
 
 ### commands
