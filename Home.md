@@ -15,6 +15,9 @@
 - read princ terpri
 - eval evallist apply
 - gc test
+- clock ticks time
+- in out
+- web wget
 
 ### commands
 
@@ -74,5 +77,37 @@ I think this is the "correct" behaviour.
     lisp> (eval x)
     7
 
+### time related functions
+
+Ticks increase in idle state each time the idle function is called. Also, calling the ticks function increase it. Thus, the difference will at be one. It's monotonically increasing, but not regularly.
+
+    lisp> (ticks)
+    69589278
+    lisp> (- (ticks) (ticks))
+    1
+
+Clock returns time since process start in ms.
+
+    lisp> (clock)
+    163119
+
+Time the difference in clock time ms for producing the result. Result it (clock-time . result).
+
+    lisp> (time (fibo 22))
+    (135 . 28657)
+    lisp> (time (fibo 22))
+    (136 . 28657)
+
+### Web related functions
+
+To get a web page:
+
+    lisp> (setq whandler (lambda (a b c) (princ a) (if b (princ b)) (if c (princ c))))
+    lisp> (wget "yesco.org" "http://yesco.org/index.html" whandler)
+
+To serve web pages:
+
+    lisp> (web 8080 (lambda (what method path) (if what nil "string to return"))))
 
 
+ 
