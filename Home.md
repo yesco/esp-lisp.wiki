@@ -18,6 +18,7 @@
 - clock ticks time
 - in out
 - web wget
+- at stop atrun
 
 ### commands
 
@@ -122,6 +123,27 @@ Write value to GPIO-5
     1
     lisp> (out 5 0)
     0
+
+### schedule idle tasks
+
+The idle function has been augumented with a simple background task manager, it'll run a task at a certain time in the future.
+
+    lisp> (at 1000 (lambda () (princ "ONE SECOND")))
+    (4711 1000 . #func)
+    lisp> and while we areONE SECOND typing
+
+    lisp> (at -1000 (lambda () (princ ".")))
+    (61000 -1000 . #func)
+    lisp> (at -3000 (lambda () (princ "THREE")))
+    (63000 -3000 . #func)
+    lisp> ...THREE...THREE...THREE...THREE
+
+    lisp> (setq never (at 1000 (lambda () (princ "NEVER"))))
+    (72000 1000 . #func)
+    lisp> (stop never)
+    *stop*
+    lisp>
+
 
 
  
