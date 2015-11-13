@@ -128,9 +128,11 @@ Write value to GPIO-5
 
 The idle function has been augumented with a simple background task manager, it'll run a task at a certain time in the future.
 
-    lisp> (at 1000 (lambda () (princ "ONE SECOND")))
+    lisp> (at 1000 (lambda () (princ "ONE TIME")))
     (4711 1000 . #func)
-    lisp> and while we areONE SECOND typing
+    lisp> and while we areONE TIME typing
+
+#### repeating tasks
 
     lisp> (at -1000 (lambda () (princ ".")))
     (61000 -1000 . #func)
@@ -138,6 +140,7 @@ The idle function has been augumented with a simple background task manager, it'
     (63000 -3000 . #func)
     lisp> ...THREE...THREE...THREE...THREE
 
+#### cancel a task
     lisp> (setq never (at 1000 (lambda () (princ "NEVER"))))
     (72000 1000 . #func)
     lisp> (stop never)
