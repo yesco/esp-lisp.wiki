@@ -109,5 +109,19 @@ To serve web pages:
 
     lisp> (web 8080 (lambda (what method path) (if what nil "string to return"))))
 
+### ESP8266 I/O
+
+Read value from GPIO-0
+
+    lisp> (in 0)
+    1
+
+Write value to GPIO-5
+
+    lisp> (out 5 1)
+    1
+    lisp> (out 5 0)
+    0
+
 
  
