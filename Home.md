@@ -78,6 +78,17 @@ I think this is the "correct" behaviour.
     lisp> (eval x)
     7
 
+#### eval with environment
+
+    lisp> (setq a 3)
+    (setq a 3)
+    3
+    lisp> (eval (quote a) (cons (cons (quote a) 5
+    (eval (quote a) (cons (cons (quote a) 5
+    5
+    lisp> (env)
+    ((a . 3) (fibo . #func[]) (nil) ...
+
 ### time related functions
 
 Ticks increase in idle state each time the idle function is called. Also, calling the ticks function increase it. Thus, the difference will at be one. It's monotonically increasing, but not regularly.
