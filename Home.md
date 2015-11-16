@@ -137,13 +137,15 @@ Write value to GPIO-5
 
 ### schedule idle tasks
 
-The idle function has been augumented with a simple background task manager, it'll run a task at a certain time in the future.
+The idle function has been augumented with a simple background task manager, it'll run a task 1000 ms in the future.
 
     lisp> (at 1000 (lambda () (princ "ONE TIME")))
     (4711 1000 . #func)
     lisp> and while we areONE TIME typing
 
 #### repeating tasks
+
+A task can be made repeating by using a negative number, it is then rescheduled after being run, in this case, at 1000 ms in the future, repeadetly, until explicitly cancelled.
 
     lisp> (at -1000 (lambda () (princ ".")))
     (61000 -1000 . #func)
