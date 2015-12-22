@@ -5,20 +5,20 @@
 - t nil null? atom? symbol?
 - cons car cdr setcar setcdr cons?
 - list assoc length member map mapcar
-- quote lambda progn func?
-- string?
-- if
-- < = eq equal
-- cond and or not
-- * - + number? integer?
+- de define quote lambda progn func?
+- length string? (strings)
+- < = eq equal (compare)
+- if cond and or not
+- * - + / % number? integer?
 - set setq setqq
-- read princ terpri
+- read princ prin1 print terpri printf (read and write)
 - eval evallist apply
-- gc test
-- clock ticks time
-- in out
-- web wget
-- at stop atrun
+- gc test syms (internal)
+- clock ticks time (system)
+- in out (digital pin IO)
+- web wget (web stuf)
+- at stop atrun (event timers)
+- flashit scan heap (experimential)
 
 ### commands
 
@@ -26,7 +26,7 @@
 - help = give some help: list some symbols, and commands
 - trace on / trace off = turns eval tracing on or off
 - gc on / gc off = turn gc tracing on or off
-- bye / ^D = leave esp-lisp
+- bye / quit / exit / ^D = leave esp-lisp
 
 ### define function
 
