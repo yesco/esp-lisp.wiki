@@ -22,7 +22,6 @@
 
 ### commands
 
-- hello = hello about
 - help = give some help: list some symbols, and commands
 - trace on / trace off = turns eval tracing on or off
 - gc on / gc off = turn gc tracing on or off
