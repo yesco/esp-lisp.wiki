@@ -1,16 +1,17 @@
 # esp-lisp documentation
 
+Esp-lisp is mostly try to be scheme-ish, at least for functions defined. It is, however, limited and small, not trying to contain all functions.
+
 ### functions
 
 - t nil null? atom? symbol?
-- cons car cdr setcar setcdr cons?
+- cons car cdr set-car! set-cdr! cons?
 - list assoc length member map mapcar
-- de define quote lambda progn func?
+- de define set! quote lambda progn func?
 - length string? (strings)
 - < = eq equal (compare)
 - if cond and or not
 - * - + / % number? integer?
-- set setq setqq
 - read princ prin1 print terpri printf (read and write)
 - eval evallist apply
 - gc test syms (internal)
@@ -18,7 +19,6 @@
 - in out (digital pin IO)
 - web wget (web stuf)
 - at stop atrun (event timers)
-- flashit scan heap (experimential)
 
 ### commands
 
@@ -31,20 +31,20 @@
 
 Currently, esp-lisp has no specific de/defun/define syntax, so just use:
 
-    lisp> (setq plus (lambda (a b) (+ a b)))
+    lisp> (define plus (lambda (a b) (+ a b)))
     #func[]
     lisp> (plus 3 4)
     7
 
 ### lexical
 
-    lisp> (setq a 9)
+    lisp> (define a 9)
     9
-    lisp> (setq topa (lambda () a))
+    lisp> (define topa (lambda () a))
     #func[]
     lisp> (topa)
     9
-    lisp> (setq a 111)
+    lisp> (set! a 111)
     111
     lisp> a
     111
@@ -55,35 +55,20 @@ Currently, esp-lisp has no specific de/defun/define syntax, so just use:
 
 ### real closures
 
-    lisp> (setq mkints (lambda (b) (lambda ()(setq b (+ b 1))))))
+    lisp> (define mkints (lambda (b) (lambda ()(set! b (+ b 1))))))
     #func[]
-    lisp> (setq next-int (mkints 5))
+    lisp> (define next-int (mkints 5))
     #func[]
     lisp> (next-int)
     6
     lisp> (next-int)
     7
 
-### note/example on eval
+#### eval with "custom" environment
 
-I think this is the "correct" behaviour.
-
-    lisp> (setqq a b)
-    b
-    lisp> (setq b 3)
+    lisp> (define a 3)
     3
-    lisp> (setq x (list + 4 a))
-    (#+ 4 b)
-    lisp> (eval x)
-    7
-
-#### eval with environment
-
-    lisp> (setq a 3)
-    (setq a 3)
-    3
-    lisp> (eval (quote a) (cons (cons (quote a) 5
-    (eval (quote a) (cons (cons (quote a) 5
+    lisp> (eval (quote a) (cons (cons (quote a) 5)))
     5
     lisp> (env)
     ((a . 3) (fibo . #func[]) (nil) ...
@@ -113,7 +98,7 @@ Time the difference in clock time ms for producing the result. Result it (clock-
 
 To get a web page:
 
-    lisp> (setq whandler (lambda (a b c) (princ a) (if b (princ b)) (if c (princ c))))
+    lisp> (define whandler (lambda (a b c) (princ a) (if b (princ b)) (if c (princ c))))
     lisp> (wget "yesco.org" "http://yesco.org/index.html" whandler)
 
 To serve web pages:
@@ -153,7 +138,7 @@ A task can be made repeating by using a negative number, it is then rescheduled 
     lisp> ...THREE...THREE...THREE...THREE
 
 #### cancel a task
-    lisp> (setq never (at 1000 (lambda () (princ "NEVER"))))
+    lisp> (define never (at 1000 (lambda () (princ "NEVER"))))
     (72000 1000 . #func)
     lisp> (stop never)
     *stop*
