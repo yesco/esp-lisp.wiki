@@ -20,6 +20,15 @@ Esp-lisp is mostly try to be scheme-ish, at least for functions defined. It is, 
 - web wget (web stuf)
 - at stop atrun (event timers)
 
+### types
+- integer
+- string (immutable, some scheme allows them to be modified)
+- cons (mutable)
+- prim
+- symbol
+- func (i.e. a closure/user defined function)
+- thunk/immediate (temporary internal closures)
+
 ### commands
 
 - help = give some help: list some symbols, and commands
