@@ -119,7 +119,7 @@ Write value to GPIO-5
     lisp> (out 5 0)
     0
 
-### schedule idle tasks
+### schedule idle tasks ("setTimeOut")
 
 The idle function has been augumented with a simple background task manager, it'll run a task 1000 ms in the future.
 
@@ -127,7 +127,7 @@ The idle function has been augumented with a simple background task manager, it'
     (4711 1000 . #func)
     lisp> and while we areONE TIME typing
 
-#### repeating tasks
+#### repeating tasks ("setInterval")
 
 A task can be made repeating by using a negative number, it is then rescheduled after being run, in this case, at 1000 ms in the future, repeadetly, until explicitly cancelled.
 
