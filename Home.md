@@ -8,7 +8,7 @@ Esp-lisp is mostly try to be scheme-ish, at least for functions defined. It is, 
 - cons car cdr set-car! set-cdr! cons?
 - list assoc length member map mapcar
 - de define set! quote lambda progn func?
-- length string? (strings)
+- length string? concat split-append split (strings)
 - < = eq equal (compare)
 - if cond and or not
 - * - + / % number? integer?
@@ -64,7 +64,7 @@ Currently, esp-lisp has no specific de/defun/define syntax, so just use:
     lisp> (next-int)
     7
 
-#### eval with "custom" environment
+### eval with "custom" environment
 
     lisp> (define a 3)
     3
@@ -72,6 +72,17 @@ Currently, esp-lisp has no specific de/defun/define syntax, so just use:
     5
     lisp> (env)
     ((a . 3) (fibo . #func[]) (nil) ...
+
+### string functions
+
+    lisp> (length "foo")
+    3
+    lisp> (concat "foo" "bar")
+    foobar
+    lisp> (split "1a2a3a4a5" "a")
+    ("1" "2" "3" "4" "5")
+    lisp> (split "1a2a3a4a5" "a" 3)
+    ("1" "2" "3")
 
 ### time related functions
 
