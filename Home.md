@@ -10,7 +10,7 @@ Esp-lisp is mostly try to be scheme-ish, at least for functions defined. It is, 
 - de define set! quote lambda progn func?
 - length string? concat split-append split (strings)
 - < = eq equal (compare)
-- if cond and or not
+- if case cond and or not
 - * - + / % number? integer?
 - read princ prin1 print terpri printf (read and write)
 - eval evallist apply
