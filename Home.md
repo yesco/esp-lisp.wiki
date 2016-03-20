@@ -8,7 +8,7 @@ Esp-lisp is mostly try to be scheme-ish, at least for functions defined. It is, 
 - cons car cdr set-car! set-cdr! cons?
 - list assoc length member map mapcar
 - de define set! quote lambda progn func?
-- length string? concat split-append split (strings)
+- length string? concat string-append split (strings)
 - < = eq equal (compare)
 - if case cond and or not
 - * - + / % number? integer?
