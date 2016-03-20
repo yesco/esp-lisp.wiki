@@ -14,7 +14,7 @@ Esp-lisp is mostly try to be scheme-ish, at least for functions defined. It is, 
 - * - + / % number? integer?
 - read princ prin1 print terpri printf (read and write)
 - eval evallist apply
-- gc test syms (internal)
+- gc test syms fundef funenv funame (internal)
 - clock ticks time (system)
 - in out (digital pin IO)
 - web wget (web stuf)
