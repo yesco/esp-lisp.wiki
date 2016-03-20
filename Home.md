@@ -41,7 +41,7 @@ Esp-lisp is mostly try to be scheme-ish, at least for functions defined. It is, 
 Currently, esp-lisp has no specific de/defun/define syntax, so just use:
 
     lisp> (define plus (lambda (a b) (+ a b)))
-    #func[]
+    #plus
     lisp> (plus 3 4)
     7
 
@@ -50,7 +50,7 @@ Currently, esp-lisp has no specific de/defun/define syntax, so just use:
     lisp> (define a 9)
     9
     lisp> (define topa (lambda () a))
-    #func[]
+    #topa
     lisp> (topa)
     9
     lisp> (set! a 111)
@@ -65,9 +65,9 @@ Currently, esp-lisp has no specific de/defun/define syntax, so just use:
 ### real closures
 
     lisp> (define mkints (lambda (b) (lambda ()(set! b (+ b 1))))))
-    #func[]
+    #mkints
     lisp> (define next-int (mkints 5))
-    #func[]
+    #next-int
     lisp> (next-int)
     6
     lisp> (next-int)
@@ -123,7 +123,9 @@ To get a web page:
 
 To serve web pages:
 
-    lisp> (web 8080 (lambda (what method path) (if what nil "string to return"))))
+    lisp> (define w (lambda (what method path) (if what nil "string to return"))))
+    #w
+    lisp> (web 8080 w)
 
 ### ESP8266 I/O
 
