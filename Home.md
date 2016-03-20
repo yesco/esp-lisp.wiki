@@ -12,7 +12,7 @@ Esp-lisp is mostly try to be scheme-ish, at least for functions defined. It is, 
 - < = eq equal (compare)
 - if case cond and or not
 - * - + / % number? integer?
-- read princ prin1 print terpri printf (read and write)
+- read princ prin1 print terpri printf pp (read and write)
 - eval evallist apply
 - gc test syms fundef funenv funame (internal)
 - clock ticks time (system)
@@ -44,6 +44,14 @@ Currently, esp-lisp has no specific de/defun/define syntax, so just use:
     #plus
     lisp> (plus 3 4)
     7
+
+Now you can also pretty print the function, if you forget what it does:
+
+    lisp> (pp fibo)
+    (de fibo (n)
+       (if (< n 2)
+             1
+          (+ (fibo (- n 1)) (fibo (- n 2)))))
 
 ### lexical
 
@@ -92,6 +100,25 @@ Currently, esp-lisp has no specific de/defun/define syntax, so just use:
     ("1" "2" "3" "4" "5")
     lisp> (split "1a2a3a4a5" "a" 3)
     ("1" "2" "3")
+
+### printing functions
+
+    lisp> (define a '(foo (bar 42) "fie" fum))
+    (foo (bar 42) "fie" fum)
+    lisp> (princ a)
+    (foo (bar 42) fie fum)(foo (bar 42) "fie" fum)     - one print and one return value!
+    lisp> (prin1 a)
+    (foo (bar 42) "fie" fum)(foo (bar 42) "fie" fum)
+    lisp> (print a)
+    
+    (foo (bar 42) "fie" fum) (foo (bar 42) "fie" fum)
+    lisp> (terpri)
+    
+    nil
+    lisp> (pp a)
+    (foo (bar 42) "fie" fum)
+    lisp> (printf "Foo%5sFie%03d%5sFish" "Bar" 42 "Fum")
+    FooBarFie042FumFishnil
 
 ### time related functions
 
