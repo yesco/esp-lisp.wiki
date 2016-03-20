@@ -38,14 +38,35 @@ Esp-lisp is mostly try to be scheme-ish, at least for functions defined. It is, 
 
 ### define function
 
-Currently, esp-lisp has no specific de/defun/define syntax, so just use:
+This lisp have two(/three) types of ways to define a function, this one is defining a variable
+and giving it a function value...
 
     lisp> (define plus (lambda (a b) (+ a b)))
     #plus
+    lisp> plus
+    #plus
     lisp> (plus 3 4)
     7
+    lisp> (define a (+ 3 4))
+    7
+    lisp> a
+    7
 
-Now you can also pretty print the function, if you forget what it does:
+To change a value:
+
+    lisp> a
+    7
+    lisp> (set! a 99)
+    99
+    lisp> a
+    99
+
+You can alternative write the shorter variants:
+
+    lisp> (define (plus a b) (+ a b))
+    lisp> (de plus (a b) (+ a b))
+
+Now you can also pretty-print the function, if you forget what it does:
 
     lisp> (pp fibo)
     (de fibo (n)
