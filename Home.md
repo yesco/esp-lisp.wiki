@@ -8,7 +8,7 @@ Esp-lisp is mostly try to be scheme-ish, at least for functions defined. It is, 
 - cons car cdr set-car! set-cdr! cons?
 - list assoc length member map mapcar
 - de define set! quote lambda progn func?
-- length string? concat string-append split (strings)
+- length string? concat split char (strings)
 - < = eq equal (compare)
 - if case cond and or not
 - * - + / % number? integer?
@@ -112,6 +112,9 @@ Now you can also pretty-print the function, if you forget what it does:
     ((a . 3) (fibo . #func[]) (nil) ...
 
 ### string functions
+The names of these string functions are "non-standard" (not scheme). I prefer the shorter names (<=6 chars),
+instead of string-append, string-concatenate, integer->char char->integer... There will be a scheme compat file
+you can load with "long name aliases".
 
     lisp> (length "foo")
     3
@@ -121,6 +124,12 @@ Now you can also pretty-print the function, if you forget what it does:
     ("1" "2" "3" "4" "5")
     lisp> (split "1a2a3a4a5" "a" 3)
     ("1" "2" "3")
+
+Please not there is no "char" type, just use integer, and use the multi-way char function for conversions.
+UTF-8? Haha, come again? For now, just plain stupid "C".
+
+    lisp> (list (char "A") (char 66) (char "CA"))
+    (65 "B" 67)
 
 ### printing functions
 
