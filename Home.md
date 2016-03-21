@@ -125,7 +125,7 @@ you can load with "long name aliases".
     lisp> (split "1a2a3a4a5" "a" 3)
     ("1" "2" "3")
 
-Please not there is no "char" type, just use integer, and use the multi-way char function for conversions.
+Please note there is no "char" type, just use integer, and use the multi-way char function for conversions.
 UTF-8? Haha, come again? For now, just plain stupid "C".
 
     lisp> (list (char "A") (char 66) (char "CA"))
