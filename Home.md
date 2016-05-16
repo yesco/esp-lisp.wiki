@@ -18,7 +18,7 @@ Esp-lisp is mostly try to be scheme-ish, at least for functions defined. It is, 
 - clock ticks time (system)
 - in out (digital pin IO)
 - web wget (web stuf)
-- at stop atrun (event timers)
+- at stop (event timers)
 
 ### types
 - integer
@@ -200,7 +200,7 @@ Write value to GPIO-5
 
 ### schedule idle tasks ("setTimeOut")
 
-The idle function has been augumented with a simple background task manager, it'll run a task 1000 ms in the future.
+The idle function has been augmented with a simple background task manager, it'll run a task 1000 ms in the future.
 
     lisp> (at 1000 (lambda () (princ "ONE TIME")))
     (4711 1000 . #func)
