@@ -241,6 +241,7 @@ called with clicks being the amount of clicks since last time it was callled.
     // (interrupt PIN -3) : get ms of last click
 
 For example, using the default button:
+
     lisp> (interrupt 0 1)
     0
     lisp> (interrupt 0)
