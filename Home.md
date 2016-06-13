@@ -16,7 +16,7 @@ Esp-lisp is mostly try to be scheme-ish, at least for functions defined. It is, 
 - eval evallist apply
 - gc test syms fundef funenv funame (internal)
 - clock ticks time (system)
-- in out (digital pin IO)
+- in out interrupt (digital pin IO)
 - web wget (web stuf)
 - at stop (event timers)
 
@@ -198,6 +198,90 @@ Write value to GPIO-5
     lisp> (out 5 0)
     0
 
+### ESP8266 Interrupts/Buttons
+
+To read data, like from a button, from input pins reliably, the following interrupt based functions are supported.
+
+Please note that PIN 0 on the NodeMCU is the button on the right from the USB port. This makes testing quite easy!
+
+#### To control interrupts
+
+    // (interrupt PIN 0)  : disable
+    // (interrupt PIN 1)  : EDGE_POS
+    // (interrupt PIN 2)  : EDGE_NEG
+    // (interrupt PIN 3)  : EDGE_ANY
+    // (interrupt PIN 4)  : LOW
+    // (interrupt PIN 5)  : HIGH
+
+Note: TODO: this has 200 ms, "ignore" if happen within 200ms, maybe add as parameter?
+
+#### Callback API
+
+If any interrupt is enabled it'll call intXX where XX=pin if the symbol exists.
+This is called from the IDLE loop, no clicks counts will be lost, clicks is the
+new clicks since last invokation/clear. It will only be invoked once if any was
+missed, and only the last time in ms is retained.
+
+Call int00 function each time the default button is released:
+
+    (interrupt 0 1)
+
+    (define (int00 pin clicks count ms)
+      (printf " [button %d new clicks=%d total=%d last at %d ms] " pin clicks count ms))
+
+If esp-lisp is running a long program and is busy, the clicks will be updated alongside with count
+ms is set at each click. When the your program returns back to the idle loop/prompt. It will be
+called with clicks being the amount of clicks since last time it was callled.
+
+#### Polling API
+
+    // (interrupt PIN)    : get count
+    // (interrupt PIN -1) : get +count if new, or -count if no new
+    // (interrupt PIN -2) : get +count if new, or 0 otherwise
+    // (interrupt PIN -3) : get ms of last click
+
+For example, using the default button:
+    lisp> (interrupt 0 1)
+    0
+    lisp> (interrupt 0)
+    0
+    === press button once ===
+    lisp> (interrupt 0)
+    1
+    === press button three times ===
+    lisp> (interrupt 0)
+    4
+    lisp> (interrupt 0 -1)
+    4
+    lisp> (interrupt 0 -1)
+    -4
+    === press button once ===
+    lisp> (interrupt 0 -1)
+    5
+    lisp> (interrupt 0 -1)
+    -5
+    === press button three times ====
+    lisp> (interrupt 0 -1)
+    8
+    lisp> (intterupt 0 -2)
+    8
+    lisp> (interrupt 0 -2)
+    0
+    === press button one time ====
+    lisp> (interrupt 0 -2)
+    1
+    lisp> (interrupt 0 -2)
+    0
+    === press button three times ====
+    lisp> (interrupt 0 -2)
+    3
+    lisp> (interrupt 0 -2)
+    0
+    lisp> (interrupt 0 -3)
+    57300
+    lisp> (clock)
+    58500
+    
 ### schedule idle tasks ("setTimeOut")
 
 The idle function has been augmented with a simple background task manager, it'll run a task 1000 ms in the future.
