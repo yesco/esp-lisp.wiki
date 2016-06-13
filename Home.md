@@ -200,7 +200,7 @@ Write value to GPIO-5
 
 ### ESP8266 Interrupts/Buttons
 
-To read data, like from a button, from input pins reliably, the following interrupt based functions are supported.
+To read data, like from a button, from input pins reliably, the following interrupt based functions are supported. The code supports 16 pins (0-15), it's not tested if all these can be used on the ESP8266.
 
 Please note that PIN 0 on the NodeMCU is the button on the right from the USB port. This makes testing quite easy!
 
