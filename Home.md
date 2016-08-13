@@ -171,6 +171,17 @@ Time the difference in clock time ms for producing the result. Result it (clock-
     lisp> (time (fibo 22))
     (136 . 28657)
 
+Delay for N ms. Returns actual time spent in ms.
+
+    lisp> (delay 10000)
+    1000
+    lisp> (delay 0)
+    0
+
+This function *may* in the future be allowed to run idle functions or interrupts. Currently, that is not supported (blocked). Also note that (clock) does not increase while this function is called as no CPU processing is taking place!
+
+On ESP-8266 it does call vTaskDelay, and on unix it calls usleep.
+
 ### random
 Randomization 
 Three forms:
