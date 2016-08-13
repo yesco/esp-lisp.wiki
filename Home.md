@@ -11,7 +11,7 @@ Esp-lisp is mostly try to be scheme-ish, at least for functions defined. It is, 
 - length string? concat split char (strings)
 - < = eq equal (compare)
 - if case cond and or not
-- * - + / % number? integer?
+- * - + / % number? integer? random
 - read princ prin1 print terpri printf pp (read and write)
 - eval evallist apply
 - gc test syms fundef funenv funame (internal)
@@ -171,6 +171,36 @@ Time the difference in clock time ms for producing the result. Result it (clock-
     lisp> (time (fibo 22))
     (136 . 28657)
 
+### random
+Randomization 
+Three forms:
+- (random) => -seed, initilize with a system randomly generated seed
+- (random -seed) => -seed, initalize with given seed
+- (random N) => give a random integer [0, N[
+- (random S E) => give a random integer [S, E]
+ 
+    lisp> (random 10)
+    7
+    lisp quit
+    unix> ./run
+    lisp> (random 10)
+    7
+
+The result is the same every time unless you randomize it:
+
+    lisp> (list (random) (random 10) (random 10) (random 10))
+    (-14927580 1 1 8)
+    lisp> (list (random) (random 10) (random 10) (random 10))
+    (-11862655 9 7 7)
+    lisp> (list (random) (random 10) (random 10) (random 10))
+    (-12267469 6 1 7)
+
+    lisp> (list (random -4711) (random 10) (random 10) (random 10))
+    (-4711 1 5 3)
+    lisp> (list (random -4711) (random 10) (random 10) (random 10))
+    (-4711 1 5 3)
+    lisp> 
+                                                                                                                  
 ### Web related functions
 
 To get a web page:
