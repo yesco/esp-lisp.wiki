@@ -12,10 +12,10 @@ Esp-lisp is mostly try to be scheme-ish, at least for functions defined. It is, 
 - < = eq equal cmp (compare, all types including integer/string!/atom!/nil/list/mixtype)
 - if case cond and or not
 - * - + / % number? integer? random < = eq (integer function
-- read princ prin1 print terpri printf pp (read and write)
+- read princ prin1 print terpri printf pp load (read and write)
 - eval evallist apply
 - gc test syms fundef funenv funame (internal functions)
-- clock ticks time (system functions)
+- clock ticks time load (system functions)
 - in out interrupt (digital pin IO functions)
 - web wget (web stuff functions)
 - at stop (event timers functions)
@@ -35,6 +35,7 @@ Esp-lisp is mostly try to be scheme-ish, at least for functions defined. It is, 
 - trace on / trace off = turns eval tracing on or off
 - gc on / gc off = turn gc tracing on or off
 - bye / quit / exit / ^D = leave esp-lisp
+- (load "fil.lsp") = load and execute a file, line by line
 
 ### define function
 
@@ -211,7 +212,22 @@ The result is the same every time unless you randomize it:
     lisp> (list (random -4711) (random 10) (random 10) (random 10))
     (-4711 1 5 3)
     lisp> 
-                                                                                                                  
+               
+### loading a file from the filesystem
+
+To read a file and execute each line
+
+    lisp> (load "fil.lsp")
+    0
+    lisp> (load "file.lsp" verbosity)
+
+where verbosity can be:
+
+    0 = only results of actions like print (it doesn't suppress prints)
+    1 = 0 + print file header, echo result of each expression                                                                 
+    2 = 1 + print expression, arrow, result                                                                                   
+    3 = 2 + print header with line number before each chunk. Good for debugging 
+                                                                                     
 ### Web related functions
 
 To get a web page:
