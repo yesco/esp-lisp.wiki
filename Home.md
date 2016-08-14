@@ -140,13 +140,21 @@ You an also extract the invironment from within a closure:
 
 ### string functions
 The names of these string functions are "non-standard" (not scheme). I prefer the shorter names (<=6 chars),
-instead of string-append, string-concatenate, integer->char char->integer... There will be a scheme compat file
+instead of string-append, string-concatenate, integer->char char->integer... There will be a scheme.lsp file
 you can load with "long name aliases".
 
     lisp> (length "foo")
     3
+
+Note that concat can take a list of integers, strings, symbols and make a string out of it. This replaces symbol-&gt;string. Read can be used to get a symbol of a string, replaces string-&gt;symbol.
+
     lisp> (concat "foo" "bar")
+    "foobar"
+    lisp> (concat 1 "foo" '- "bar" (funame funame))
+    "1foo-barfuname"
+    lisp> (read (concat 'foo "bar"))
     foobar
+
     lisp> (split "1a2a3a4a5" "a")
     ("1" "2" "3" "4" "5")
     lisp> (split "1a2a3a4a5" "a" 3)
