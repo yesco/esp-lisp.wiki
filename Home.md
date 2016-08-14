@@ -75,6 +75,12 @@ Now you can also pretty-print the function, if you forget what it does:
              1
           (+ (fibo (- n 1)) (fibo (- n 2)))))
 
+### vararg function
+
+    lisp> (define (bar . L) (list 'all L L L))
+    lisp> (bar 1 2 3)
+    (all (1 2 3) (1 2 3) (1 2 3)
+
 ### lexical
 
     lisp> (define a 9)
