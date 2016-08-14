@@ -110,13 +110,33 @@ Now you can also pretty-print the function, if you forget what it does:
     7
 
 ### eval with "custom" environment
-
+The form is (eval expr env), if env is given it's used, you may construct it yourself as dotted assoc list, as shown below. If no env is given, then then global env is used.
     lisp> (define a 3)
     3
     lisp> (eval (quote a) (cons (cons (quote a) 5)))
     5
     lisp> (env)
     ((a . 3) (fibo . #func[]) (nil) ...
+
+This can be used to do an eval in the global environment:
+
+    lisp> (define (foo a) (eval (list 'define 'b a)))
+    #foo
+    lisp> (foo 77)
+    77
+
+You an also extract the invironment from within a closure:
+
+    lisp> (define (close a b c) (lambda (x) (+ a (* b c))))
+    #close
+    lisp> (define d (close 1 2 3))
+    #d
+    lisp> (d)
+    7
+    lisp> (funenv d)
+    ((c . 3) (b . 2) (a . 1) ...
+    lisp> (eval (list 'list 'c 'b 'a) (funenv d))
+    (3 2 1)
 
 ### string functions
 The names of these string functions are "non-standard" (not scheme). I prefer the shorter names (<=6 chars),
