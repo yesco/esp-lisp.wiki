@@ -9,16 +9,16 @@ Esp-lisp is mostly try to be scheme-ish, at least for functions defined. It is, 
 - list assoc length member map mapcar
 - de define set! quote lambda progn func?
 - length string? concat split char (strings)
-- < = eq equal (compare)
+- < = eq equal cmp (compare, all types including integer/string!/atom!/nil/list/mixtype)
 - if case cond and or not
-- * - + / % number? integer? random
+- * - + / % number? integer? random < = eq (integer function
 - read princ prin1 print terpri printf pp (read and write)
 - eval evallist apply
-- gc test syms fundef funenv funame (internal)
-- clock ticks time (system)
-- in out interrupt (digital pin IO)
-- web wget (web stuf)
-- at stop (event timers)
+- gc test syms fundef funenv funame (internal functions)
+- clock ticks time (system functions)
+- in out interrupt (digital pin IO functions)
+- web wget (web stuff functions)
+- at stop (event timers functions)
 
 ### types
 - integer
