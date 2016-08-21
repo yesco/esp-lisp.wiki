@@ -13,12 +13,14 @@ Esp-lisp is mostly try to be scheme-ish, at least for functions defined. It is, 
 - if case cond and or not
 - * - + / % number? integer? random < = eq (integer function
 - read princ prin1 print terpri printf pp load (read and write)
+- load directory cat (file stuff)
 - eval evallist apply
 - gc test syms fundef funenv funame (internal functions)
 - clock ticks time load (system functions)
 - in out interrupt (digital pin IO functions)
 - web wget (web stuff functions)
 - at stop (event timers functions)
+- trace untrace (debugging)
 
 ### types
 - integer
@@ -398,6 +400,27 @@ A task can be made repeating by using a negative number, it is then rescheduled 
     lisp> (stop never)
     *stop*
     lisp>
+
+## Debugging
+esp-lisp doesn't yet have a debugger. However, there are tools which help with debugging.
+
+### trace on, trace off
+Commands that give complete trace of all evaluations and function calls and environments when running code.
+
+### print, princ, prin1
+All these functions return their argument, thus can be inserted to "trace" values/variables.
+
+### mem XXX
+Mem command prefix to expression XXX will print memory usage changes that is caused by evaluating XXX.
+
+### gc on, gc off
+See gc traces.
+
+### (load "file.lsp" 5)
+Displays command before executed, as well as result for that file.
+
+### (trace fibo) (untrace fibo)
+Does a normal dynamic trace on the function fibo, printing outline of calls. Works on normal functions.
 
 
 
