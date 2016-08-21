@@ -4,14 +4,14 @@ Esp-lisp is mostly try to be scheme-ish, at least for functions defined. It is, 
 
 ### functions
 
-- t nil null? atom? symbol?
-- cons car cdr nth nthcdr set-car! set-cdr! cons?
-- list assoc length member map mapcar
-- de define set! quote lambda progn func?
-- length string? concat split char (strings)
+- *basic:* t nil null? atom? symbol?
+- *cells:* cons car cdr nth nthcdr set-car! set-cdr! cons?
+- *lists: list assoc length member map mapcar nth nthcdr
+- *functions:* de define set! quote lambda nlambda progn func? fundef funame funenv
+- *strings:* length string? concat split char (strings)
 - < = eq equal cmp (compare, all types including integer/string!/atom!/nil/list/mixtype)
 - *test:* if case cond and or not
-- *integers:* * - + / % number? integer? random < = eq (iota 5) (iota NUM start step)
+- *integers:* * - + / % number? integer? random < <= = => > eq (iota 5) (iota NUM start step)
 - *readwrite:* read princ prin1 print terpri printf pp load
 - *files:* load dir cat
 - *lisp:* eval evallist apply
@@ -143,7 +143,7 @@ This can be used to do an eval in the global environment:
     lisp> (foo 77)
     77
 
-You an also extract the invironment from within a closure:
+You an also extract the environment from within a closure:
 
     lisp> (define (close a b c) (lambda (x) (+ a (* b c))))
     #close
@@ -155,6 +155,34 @@ You an also extract the invironment from within a closure:
     ((c . 3) (b . 2) (a . 1) ...
     lisp> (eval (list 'list 'c 'b 'a) (funenv d))
     (3 2 1)
+
+### NLAMBDA instead of macros
+Question on [reddit](https://www.reddit.com/r/lisp/comments/4u19sf/esp_lisp/d5ohiba?context=3) prompted me to add the syntax/function nlambda:
+
+The NLAMBDA is like LAMBDA only that it quotes it's arguments. Interlisp had this, but it was ugly because you had to eval and then your local parameter names could shadow yours.
+
+Instead of implementing macros, that potentially lead to large code-expansions, which are undesirable on platforms with little memory, esp-lisp implements NLAMBDA. The NLAMBDA gets a first argument which is the local environment where it's evaluated. This caputures the variable bindings outside the function. Then you just call (eval x env).
+
+    lisp> (define my-if (nlambda (env x th el)
+                (if (eval x env) (eval th env) (eval el env))))
+    #my-if
+    lisp> (my-if 1 2 3)
+    2
+    lisp> (my-if nil 2 3)
+    3
+    lisp> (my-if 1 (print 2) (print 3))
+    2 2
+    lisp> (my-if nil (print 2) (print 3))
+    3 3
+
+The same mechanism is used for C FFI functions in C that implement many "special" forms.
+
+Here is a simple example that captures the lexical environment.
+
+    lisp> (define e (nlambda (e) e))
+    #e
+    lisp> (let ((x 11)(y 12)) (e))
+    ((y . 12) (x . 11) (nil))
 
 ### string functions
 The names of these string functions are "non-standard" (not scheme). I prefer the shorter names (<=6 chars),
