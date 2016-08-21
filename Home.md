@@ -248,8 +248,16 @@ The result is the same every time unless you randomize it:
     lisp> (list (random -4711) (random 10) (random 10) (random 10))
     (-4711 1 5 3)
     lisp> 
-               
-### loading a file from the filesystem
+
+### SPIFFS file support
+Esp-lisp now has added SPIFFS support!
+
+Initial disk size 128K. Files are stored in the SPIFFS directory. The Makefile will build the directory snapshot each time you do make flash. The file "init.lsp" loads automatically on start, it loads "env.lsp" with some debugging functions. There is a scheme.lsp compatibility module that defines long scheme names.
+
+There is a function (cat "lisp.hlp") to display files. More file functions can be added, scheme/common lisp
+style...
+            
+#### loading a file from the filesystem
 
 To read a file and execute each line
 
@@ -420,8 +428,44 @@ See gc traces.
 Displays command before executed, as well as result for that file.
 
 ### (trace fibo) (untrace fibo)
-Does a normal dynamic trace on the function fibo, printing outline of calls. Works on normal functions.
+Does a normal dynamic trace on the function fibo, printing outline of calls. Works on normal functions. The interface functions are defined in "env.lsp" file and loaded on startup.
+
+    lisp> (trace fibo)
+    lisp> (fibo 5)
+    ---> (fibo n=5)
+      ---> (fibo n=4)
+        ---> (fibo n=3)
+          ---> (fibo n=2)
+            ---> (fibo n=1)
+            <--- fibo ==> 1
+            ---> (fibo n=0)
+            <--- fibo ==> 1
+          <--- fibo ==> 2
+          ---> (fibo n=1)
+          <--- fibo ==> 1
+        <--- fibo ==> 3
+        ---> (fibo n=2)
+          ---> (fibo n=1)
+          <--- fibo ==> 1
+          ---> (fibo n=0)
+          <--- fibo ==> 1
+        <--- fibo ==> 2
+      <--- fibo ==> 5
+      ---> (fibo n=3)
+        ---> (fibo n=2)
+          ---> (fibo n=1)
+          <--- fibo ==> 1
+          ---> (fibo n=0)
+          <--- fibo ==> 1
+        <--- fibo ==> 2
+        ---> (fibo n=1)
+        <--- fibo ==> 1
+      <--- fibo ==> 3
+    <--- fibo ==> 8
+    8
 
 
+
+it's different from the "trace on" command, that traces all.
 
  
