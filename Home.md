@@ -5,22 +5,38 @@ Esp-lisp is mostly try to be scheme-ish, at least for functions defined. It is, 
 ### functions
 
 - t nil null? atom? symbol?
-- cons car cdr set-car! set-cdr! cons?
+- cons car cdr nth nthcdr set-car! set-cdr! cons?
 - list assoc length member map mapcar
 - de define set! quote lambda progn func?
 - length string? concat split char (strings)
 - < = eq equal cmp (compare, all types including integer/string!/atom!/nil/list/mixtype)
-- if case cond and or not
-- * - + / % number? integer? random < = eq (integer function
-- read princ prin1 print terpri printf pp load (read and write)
-- load directory cat (file stuff)
-- eval evallist apply
-- gc test syms fundef funenv funame (internal functions)
-- clock ticks time load (system functions)
-- in out interrupt (digital pin IO functions)
-- web wget (web stuff functions)
-- at stop (event timers functions)
-- trace untrace (debugging)
+- *test:* if case cond and or not
+- *integers:* * - + / % number? integer? random < = eq (iota 5) (iota NUM start step)
+- *readwrite:* read princ prin1 print terpri printf pp load
+- *files:* load dir cat
+- *lisp:* eval evallist apply
+- *internal:* gc test syms fundef funenv funame 
+- *system:* clock ticks time load
+- *hardware:* in out interrupt
+- *web:* web wget
+- *timers:* at stop
+
+#### functions loaded by "env.lsp"
+- *debugging:* trace untrace
+- *list*: reverse append2 append (merge a b cmp)
+- make atom from string: intern
+
+#### functions (load "scheme.lsp")
+- *list:* (map list '((a b c) (1 2 3) (4 5))) - essentially ZIP!
+- *list:* caar cadr cdar cddr  caaar caadr cadar caddr  cdaar cdadr cddar cdddr
+
+##### aliases
+- *string:* string<, string>, string= string-append string-concatenate 
+- string->symbol symbol->string symbol<
+- (take L n) (drop L n)
+- else
+- eq? eqv? equal? pair?
+- list-ref
 
 ### types
 - integer
