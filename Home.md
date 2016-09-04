@@ -17,7 +17,7 @@ Esp-lisp is mostly try to be scheme-ish, at least for functions defined. It is, 
 - *lisp:* eval evallist apply
 - *internal:* gc test syms fundef funenv funame 
 - *system:* clock ticks time load
-- *hardware:* in out interrupt
+- *hardware:* in out interrupt dht adc
 - *web:* web wget
 - *timers:* at stop
 
@@ -342,6 +342,16 @@ Write value to GPIO-5
     1
     lisp> (out 5 0)
     0
+
+Read value from DHT temperature / humidity sensor
+
+    lisp> (dht 3)
+    (370 . 850) -- temperature in celsius . relative humidity
+
+Read value (0..1024) from analog-to-digital pin (A0 / TOUT)
+
+    lisp> (adc)
+    (777)
 
 ### ESP8266 Interrupts/Buttons
 
