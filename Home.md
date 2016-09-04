@@ -346,7 +346,7 @@ Write value to GPIO-5
 Read value from DHT temperature / humidity sensor
 
     lisp> (dht 3)
-    (370 . 850) -- temperature in celsius . relative humidity
+    (370 . 850) -- temperature in celsius * 10 . relative humidity * 10
 
 Read value (0..1024) from analog-to-digital pin (A0 / TOUT)
 
