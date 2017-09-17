@@ -16,7 +16,7 @@ Esp-lisp is mostly try to be scheme-ish, at least for functions defined. It is, 
 - *files:* load dir cat
 - *lisp:* eval evallist apply
 - *internal:* gc test syms fundef funenv funame 
-- *system:* clock ticks time load
+- *system:* clock ticks time load baud
 - *hardware:* in out interrupt dht adc
 - *web:* web wget
 - *timers:* at stop
@@ -262,6 +262,13 @@ Delay for N ms. Returns actual time spent in ms.
 This function *may* in the future be allowed to run idle functions or interrupts. Currently, that is not supported (blocked). Also note that (clock) does not increase while this function is called as no CPU processing is taking place!
 
 On ESP-8266 it does call vTaskDelay, and on unix it calls usleep.
+
+Set the speed of the serial port to 9600
+
+    lisp> (baud 9600)
+    nil
+
+
 
 ### random
 Randomization 
